@@ -66,7 +66,7 @@ Computer Science graduate (Data Science major) with hands-on experience in marke
 **How it works:**
 1. **Camera:** a night-vision camera with an IR-CUT filter (a filter that switches between day and night modes) feeds live video to the Raspberry Pi.
 2. **Detection:** a YOLO11 model, trained to recognize 12 kinds of common outdoor obstacles, finds objects in each frame. The classes are bicycle, bus, car, cat, dog, light, motorcycle, person, pothole, sign, tree, and truck.
-3. **Audio feedback:** the device tells the user what it detected through an earpiece.
+3. **Audio feedback:** the device tells the user what it detected and on which side (left, front, or right) through an earpiece, for example "There's a car on your left."
  
 **Training data:** a combined day-and-night image set of 6,281 images (3,211 daytime and 3,070 nighttime), grown to 15,043 images through augmentation (making altered copies of images so the model learns more varied examples). Four classes (light, sign, tree, truck) already had night images from the public FLIR thermal dataset. The other classes came from ordinary low-light photos, which we processed to look like night-vision images so all the data matched the camera's output.
  
@@ -74,7 +74,7 @@ Computer Science graduate (Data Science major) with hands-on experience in marke
  
 | Condition | Precision | Recall | mAP50 | mAP50-95 |
 |---|---|---|---|---|
-| Overall | 0.887 | 0.816 | 0.890 | 0.614 |
+| Overall | 0.887 | 0.816 | 0.890 | 0.653 |
 | Daytime | 0.901 | 0.867 | 0.922 | 0.724 |
 | Nighttime | 0.787 | 0.743 | 0.788 | 0.526 |
  
@@ -84,7 +84,7 @@ Computer Science graduate (Data Science major) with hands-on experience in marke
  
 **Skills shown:** leading a team project, building an image dataset from several sources, data curation, image preprocessing and augmentation (Roboflow), training and evaluating a YOLO11 model, deploying a model on low-power hardware (Raspberry Pi 4B), assembling the physical device.
  
-**Files in this repository:** the trained model, the image preprocessing script, and the script that runs the device. See the [project folder](02-undergrad-thesis). The full thesis is not published because it contains private information; the summary above covers the key points. The dataset is not included.
+**Files in this repository:** the trained model, the image preprocessing script, and the script that runs the device. See the [project folder](02-undergrad-thesis). The full thesis is not published because it contains private information; the summary above covers the key points. The training dataset is not included.
  
 ---
  
@@ -122,10 +122,16 @@ Computer Science graduate (Data Science major) with hands-on experience in marke
 **Skills shown:** data cleaning using Python, parameters that let viewers change the age and customer filters, calculated fields, binning (age and balance groups), a quadrant analysis, a radar chart, and storytelling with Tableau stories.
  
 **Key insights:**
-- England has the most customers (2,159), followed by Scotland (1,124), Wales (520), and Northern Ireland (211).
-- Customers in Scotland are noticeably older: the average age is about 49, compared with about 30–35 in the other three regions.
-- Average balances are similar across regions and job types, at roughly 39K–43K, with Wales slightly highest. White-collar customers are the largest group (1,955), ahead of blue-collar (1,049) and other (1,010).
-- New customers in 2015 grew from almost none in January–March to about 540 a month by the end of the year, with white-collar customers leading the growth.
+- **Where customers are:** England has the most customers (2,159), followed by Scotland (1,124), Wales (520), and Northern Ireland (211).
+- **Balances** are similar across regions at about 39K–40K, except Wales, which is highest at about 42K. They barely differ by job type either, and age and balance show no meaningful relationship across customers.
+- **Ages differ more than balances.** Northern Ireland has the youngest customers (average age about 30) and Scotland the oldest (about 49), with England and Wales around 35. The overall average age is about 39.
+- **Job types:** white-collar workers are the largest group (1,955 of 4,014, versus 1,049 blue-collar and 1,010 other) and are younger on average (about 35 versus about 42).
+- **Growth in 2015:** every customer in the data joined in 2015, and monthly sign-ups rose for all three job types, from about 40 a month in January to about 540 in December. White-collar sign-ups grew the most, from 18 in January to 258 in December.
+ 
+**Possible takeaways:**
+- Northern Ireland has only about 5% of customers and the youngest customer base, which may make it a growth opportunity.
+- The faster growth in white-collar sign-ups may reflect a targeted acquisition effort that year, though the data alone can't confirm that.
+- Customer surveys and competitor analysis would be good next steps to explain why these differences exist.
  
 **Files:** [`bank_of_uk_dashboard.twbx`](04-bank-of-uk-tableau) (open with the free [Tableau Public](https://public.tableau.com/) app; it includes a copy of the Kaggle data) and [screenshots](04-bank-of-uk-tableau/screenshots) of all four story steps.
  
