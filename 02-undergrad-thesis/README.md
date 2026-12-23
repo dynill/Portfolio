@@ -1,6 +1,6 @@
 # aIris: A Wearable Outdoor Night Vision Obstacle Detection Device Using YOLO11 for the Visually Impaired
 
-Undergraduate thesis · [FILL IN: university, degree, year]
+Undergraduate thesis · Bachelor of Science in Computer Science Major in Data Science, 2021–2025
 
 ## Summary
 
@@ -23,7 +23,7 @@ Visually impaired people find it hard to travel independently, especially at nig
 
 Each class has roughly 500 to 600 original images, split about evenly between day and night. Four classes (light, sign, tree, truck) already had night images from the public FLIR thermal dataset. For the other eight classes, we took ordinary low-light photos and processed them to look like night-vision images, so the whole dataset matched what the real camera produces.
 
-The dataset is not included in this repository because [FILL IN: reason].
+The dataset is not included in this repository.
 
 ## Results
 
@@ -50,8 +50,6 @@ Accuracy is lower at night than in daylight, but the model still detects objects
 The full written thesis is not published because it contains private information. The summary on this page covers the problem, method, data, and results.
 
 ## Try the model on a photo
-
-[FILL IN / CHECK: this works if `model.pt` is a standard Ultralytics YOLO11 file. Test it once before publishing.]
 
 ```bash
 pip install ultralytics
