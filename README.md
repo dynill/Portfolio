@@ -185,7 +185,7 @@ All pages share a month filter.
  
 **Skills shown:** Claude Code, MCP, Google Ads and Merchant Center APIs, KPI design, automated reporting.
  
-**Not published:** The code and screenshots contain client data, so they are not included here. I'm happy to walk through the dashboard in an interview.
+**Not published:** The code and screenshots contain client data, so they are not included here.
  
 ---
  
